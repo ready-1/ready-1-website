@@ -17,6 +17,7 @@ The site is built to meet WCAG 2.2 Level AA. That includes text contrast, keyboa
 - Color is not the only way information is shown.
 - Links and controls can be reached and used with a keyboard.
 - The layout reflows for small screens without horizontal scrolling.
+- The home page drawing and tally lights are decorative. The same facts are in the text.
 - Motion is limited, and it is turned off when the browser asks for reduced motion.
 
 ## Known limits

@@ -1,0 +1,31 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Ready-1 LLC",
+  "alternateName": "Ready-1",
+  "url": "https://www.getready1.com/",
+  "email": "contact@getready1.com",
+  "telephone": "+1-813-473-2391",
+  "image": "https://www.getready1.com/images/og-ready-1.png",
+  "logo": "https://www.getready1.com/theme/img/logo-a-dark.svg",
+  "description": "Bob King of Ready-1 handles video for live events, from shading to technical directing the whole show.",
+  "founder": {
+    "@type": "Person",
+    "name": "Bob King"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Dade City",
+    "addressRegion": "FL",
+    "addressCountry": "US"
+  },
+  "areaServed": "US",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "booking",
+    "email": "contact@getready1.com",
+    "telephone": "+1-813-473-2391",
+    "areaServed": "US",
+    "availableLanguage": "English"
+  }
+}

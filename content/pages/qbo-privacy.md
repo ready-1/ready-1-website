@@ -1,6 +1,7 @@
 Title: QuickBooks Integration Privacy Notice
 Date: 2026-05-04
 Slug: qbo-privacy
+Status: hidden
 Category: Pages
 Author: Ready-1 LLC
 Summary: Privacy notice for Ready-1 QuickBooks Online integration access.

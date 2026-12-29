@@ -2,9 +2,9 @@ from datetime import datetime
 
 AUTHOR = "Bob King"
 SITENAME = "Ready-1"
-SITESUBTITLE = "Live-event video, from shading to technical direction"
+SITESUBTITLE = "Live-event video engineering"
 SITEDESCRIPTION = (
-    "Bob King. Ready-1. Live-event video, from shading to technical direction."
+    "Ready-1. Shader, camera engineer, live colorist and technical director."
 )
 SITEURL = ""
 

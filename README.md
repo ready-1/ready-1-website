@@ -1,6 +1,6 @@
 # Ready-1 Website
 
-Static website for [Ready-1](https://www.getready1.com), built with Pelican and a custom Bootstrap theme.
+Static website for [Ready-1](https://www.getready1.com), built with Pelican and a custom theme.
 
 ## Local Development
 
@@ -36,3 +36,12 @@ GitHub Pages does not support repository-defined HTTP response headers. The temp
 ## Published Documents
 
 Everything under `content/pdfs/` is public. `scripts/validate_site.py` enforces an explicit allowlist so private business documents cannot be published accidentally.
+
+## Site map
+
+- `/` landing page
+- `/labor/` labor and travel policy
+- `/privacy/` privacy notice
+- `/accessibility/` accessibility statement
+- `/qbo-eula/` and `/qbo-privacy/` remain available by direct URL and are not linked
+- Old Field notes, About, and Contact URLs redirect

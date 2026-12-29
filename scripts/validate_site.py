@@ -17,12 +17,29 @@ REQUIRED_FILES = {
     "404.html",
     "CNAME",
     "about/index.html",
+    "accessibility/index.html",
     "archives.html",
     "contact/index.html",
+    "favicon.ico",
+    "favicon.svg",
     "index.html",
+    "labor/index.html",
+    "privacy/index.html",
+    "qbo-eula/index.html",
+    "qbo-privacy/index.html",
+    "robots.txt",
+    "schema.json",
     "sitemap.xml",
     "the-history-and-science-of-color-temperature.html",
 }
+FORBIDDEN_HOME_STRINGS = (
+    "QBO Terms",
+    "QBO Privacy",
+    "Field notes",
+    "nobe-chroma-du-monde",
+    "fonts.googleapis.com",
+    "googletagmanager",
+)
 
 
 def local_target(output_dir: Path, url: str) -> Path | None:
@@ -67,6 +84,34 @@ def validate(output_dir: Path) -> list[str]:
     unexpected_pdfs = published_documents - ALLOWED_PDFS
     if unexpected_pdfs:
         errors.append(f"unexpected publishable PDFs: {', '.join(sorted(unexpected_pdfs))}")
+
+    home = output_dir / "index.html"
+    if home.exists():
+        home_text = home.read_text(encoding="utf-8")
+        for needle in FORBIDDEN_HOME_STRINGS:
+            if needle in home_text:
+                errors.append(f"index.html: forbidden leftover {needle!r}")
+        if "Labor and travel policy" not in home_text:
+            errors.append("index.html: missing labor policy footer link")
+        if 'href="/qbo-eula/"' in home_text or 'href="/qbo-privacy/"' in home_text:
+            errors.append("index.html: QBO pages must stay unlinked")
+
+    sitemap = output_dir / "sitemap.xml"
+    if sitemap.exists():
+        sitemap_text = sitemap.read_text(encoding="utf-8")
+        for banned in (
+            "archives.html",
+            "the-history-and-science-of-color-temperature.html",
+            "qbo-eula",
+            "qbo-privacy",
+            "/about/",
+            "/contact/",
+        ):
+            if banned in sitemap_text:
+                errors.append(f"sitemap.xml: should not list {banned}")
+        for required in ("https://www.getready1.com/", "/labor/", "/privacy/", "/accessibility/"):
+            if required not in sitemap_text:
+                errors.append(f"sitemap.xml: missing {required}")
 
     html_files = sorted(output_dir.rglob("*.html"))
     if not html_files:
@@ -123,11 +168,13 @@ def validate(output_dir: Path) -> list[str]:
             if target is not None and not target.exists():
                 errors.append(f"{relative_path}: broken local reference {url}")
 
-    homepage_heading = "Keep the picture clean."
-    for relative_path in ["author/bob-king.html", "category/concepts.html"]:
-        generated_file = output_dir / relative_path
-        if generated_file.exists() and homepage_heading in generated_file.read_text(encoding="utf-8"):
-            errors.append(f"{relative_path}: incorrectly renders the homepage")
+    labor = output_dir / "labor" / "index.html"
+    if labor.exists():
+        labor_text = labor.read_text(encoding="utf-8")
+        if "250.00USD" not in labor_text or "25.00USD" not in labor_text:
+            errors.append("labor/index.html: expected existing policy charges are missing")
+        if "Ready-1 Labor and Travel Policy" not in labor_text:
+            errors.append("labor/index.html: policy title missing")
 
     return errors
 

@@ -1,0 +1,15 @@
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="logo-link" href="/" aria-label="Ready-1 home">
+      <img src="/theme/img/logo-a-dark.svg" width="148" height="48" alt="Ready-1">
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      {% if output_file == 'index.html' %}
+      <a href="#contact">Contact</a>
+      {% else %}
+      <a href="/">Home</a>
+      <a href="/#contact">Contact</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>

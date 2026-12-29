@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block body_class %}page page-redirect{% endblock %}
+{% block content %}
+<article class="doc shell">
+  <h1>{{ page.title }}</h1>
+  <p>This page has moved. Continue to <a href="{{ page.redirect_url }}">the current page</a>.</p>
+</article>
+{% endblock %}

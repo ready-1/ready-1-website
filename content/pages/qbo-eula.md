@@ -1,6 +1,7 @@
 Title: QuickBooks Integration Terms
 Date: 2026-05-04
 Slug: qbo-eula
+Status: hidden
 Category: Pages
 Author: Ready-1 LLC
 Summary: Internal terms for Ready-1 QuickBooks Online integration access.

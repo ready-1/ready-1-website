@@ -1,0 +1,71 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; connect-src 'self'; font-src 'self'; form-action 'none'; img-src 'self' data:; media-src 'self'; object-src 'none'; script-src 'self' 'sha256-kEFcc49sMfw77ZRwZpGAfrqs+D7e4zzstrt2cKsQM/Y='; style-src 'self'; upgrade-insecure-requests">
+<meta name="theme-color" content="#1C1B19">
+<meta name="color-scheme" content="dark">
+
+{% set page_title = SITENAME ~ ' | ' ~ SITESUBTITLE %}
+{% if page and page.title %}
+  {% if page.slug == 'index' or output_file == 'index.html' %}
+    {% set page_title = SITENAME ~ ' | ' ~ SITESUBTITLE %}
+  {% else %}
+    {% set page_title = page.title ~ ' | ' ~ SITENAME %}
+  {% endif %}
+{% endif %}
+
+{% set page_description = SITEDESCRIPTION %}
+{% if page and page.summary %}
+  {% set page_description = page.summary|striptags %}
+{% endif %}
+
+{% set canonical_url = SITEURL ~ '/' %}
+{% if page %}
+  {% if page.save_as == '404.html' or output_file == '404.html' %}
+    {% set canonical_url = SITEURL ~ '/404.html' %}
+  {% elif page.template == 'redirect' %}
+    {% set canonical_url = SITEURL ~ '/' %}
+  {% else %}
+    {% set canonical_url = SITEURL ~ '/' ~ page.url %}
+  {% endif %}
+{% endif %}
+
+{% set social_image = SITEURL ~ '/images/' ~ DEFAULT_SOCIAL_IMAGE %}
+
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page_description }}">
+<link rel="canonical" href="{{ canonical_url }}">
+
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ page_description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:site_name" content="{{ SITENAME }}">
+<meta property="og:image" content="{{ social_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ready-1. Live-event video, from shading to technical direction.">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title }}">
+<meta name="twitter:description" content="{{ page_description }}">
+<meta name="twitter:image" content="{{ social_image }}">
+<meta name="twitter:image:alt" content="Ready-1. Live-event video, from shading to technical direction.">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="preload" href="/theme/fonts/ibm-plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/theme/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/theme/css/site.css">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<script type="application/ld+json" src="/schema.json"></script>
+{% if page and page.template == 'redirect' %}
+<meta http-equiv="refresh" content="0; url={{ page.redirect_url }}">
+<meta name="robots" content="noindex">
+{% endif %}
+{% if output_file == '404.html' %}
+<meta name="robots" content="noindex">
+{% endif %}

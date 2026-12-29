@@ -4,8 +4,7 @@ AUTHOR = "Bob King"
 SITENAME = "Ready-1"
 SITESUBTITLE = "Live-event video, from shading to technical direction"
 SITEDESCRIPTION = (
-    "Bob King of Ready-1 handles video for live events, from shading to "
-    "technical directing the whole show, with his own Live Color & Field Repair Kit."
+    "Bob King. Ready-1. Live-event video, from shading to technical direction."
 )
 SITEURL = ""
 

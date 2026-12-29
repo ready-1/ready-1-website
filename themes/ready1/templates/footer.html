@@ -17,6 +17,7 @@
       <a href="/accessibility/">Accessibility</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <p class="copyright">Copyright {{ COPYRIGHT_YEAR }} Ready-1 LLC.</p>
+    <p class="copyright">Copyright <span id="copyright-year">{{ COPYRIGHT_YEAR }}</span> Ready-1 LLC.</p>
   </div>
+  <script>(function(){var el=document.getElementById("copyright-year");if(el){el.textContent=String(new Date().getFullYear());}})();</script>
 </footer>

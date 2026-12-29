@@ -11,7 +11,7 @@ This notice covers the public website at www.getready1.com, operated by Ready-1 
 
 This site is a static website. It has no contact form, no account login, no comments, and no newsletter signup.
 
-Ready-1 does not run analytics, advertising, or other third-party trackers on this site. The site does not set cookies. Fonts are served from this domain.
+Ready-1 does not run analytics, advertising, or other third-party trackers on this site. The site does not set cookies. Fonts are served from this domain. A small script on the page sets the copyright year in the footer.
 
 If you email [contact@getready1.com](mailto:contact@getready1.com), or call or text [+1 813.473.2391](tel:+18134732391), Ready-1 receives the contact details and message you choose to send. That information is used to reply and to discuss work. It is not sold.
 

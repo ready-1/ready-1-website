@@ -15,9 +15,6 @@
 {% endif %}
 
 {% set page_description = SITEDESCRIPTION %}
-{% if page and page.summary %}
-  {% set page_description = page.summary|striptags %}
-{% endif %}
 
 {% set canonical_url = SITEURL ~ '/' %}
 {% if page %}
@@ -44,14 +41,14 @@
 <meta property="og:image" content="{{ social_image }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ready-1. Live-event video, from shading to technical direction.">
+<meta property="og:image:alt" content="Ready-1. Shader, camera engineer, live colorist and technical director.">
 <meta property="og:locale" content="en_US">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ page_title }}">
 <meta name="twitter:description" content="{{ page_description }}">
 <meta name="twitter:image" content="{{ social_image }}">
-<meta name="twitter:image:alt" content="Ready-1. Live-event video, from shading to technical direction.">
+<meta name="twitter:image:alt" content="Ready-1. Shader, camera engineer, live colorist and technical director.">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

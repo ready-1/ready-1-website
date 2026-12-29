@@ -252,15 +252,8 @@ a:hover {
   letter-spacing: -0.055em;
 }
 
-.hero-line {
-  margin: 1.1rem 0 0;
-  max-width: 22ch;
-  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
-  font-weight: 500;
-}
-
 .hero-roles {
-  margin: 0.7rem 0 0;
+  margin: 1.1rem 0 0;
   color: var(--paper-dim);
   font-family: var(--mono);
   font-size: 0.86rem;

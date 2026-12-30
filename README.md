@@ -40,8 +40,7 @@ Everything under `content/pdfs/` is public. `scripts/validate_site.py` enforces 
 ## Site map
 
 - `/` landing page
-- `/labor/` labor and travel policy
 - `/privacy/` privacy notice
 - `/accessibility/` accessibility statement
-- `/qbo-eula/` and `/qbo-privacy/` remain available by direct URL and are not linked
+- `/labor/`, `/qbo-eula/`, and `/qbo-privacy/` remain available by direct URL and are not linked
 - Old Field notes, About, and Contact URLs redirect

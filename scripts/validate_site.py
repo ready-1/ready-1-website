@@ -91,10 +91,8 @@ def validate(output_dir: Path) -> list[str]:
         for needle in FORBIDDEN_HOME_STRINGS:
             if needle in home_text:
                 errors.append(f"index.html: forbidden leftover {needle!r}")
-        if "Labor and travel policy" not in home_text:
-            errors.append("index.html: missing labor policy footer link")
-        if 'href="/qbo-eula/"' in home_text or 'href="/qbo-privacy/"' in home_text:
-            errors.append("index.html: QBO pages must stay unlinked")
+        if 'href="/labor/"' in home_text or 'href="/qbo-eula/"' in home_text or 'href="/qbo-privacy/"' in home_text:
+            errors.append("index.html: labor and QBO pages must stay unlinked")
 
     sitemap = output_dir / "sitemap.xml"
     if sitemap.exists():
@@ -104,12 +102,13 @@ def validate(output_dir: Path) -> list[str]:
             "the-history-and-science-of-color-temperature.html",
             "qbo-eula",
             "qbo-privacy",
+            "/labor/",
             "/about/",
             "/contact/",
         ):
             if banned in sitemap_text:
                 errors.append(f"sitemap.xml: should not list {banned}")
-        for required in ("https://www.getready1.com/", "/labor/", "/privacy/", "/accessibility/"):
+        for required in ("https://www.getready1.com/", "/privacy/", "/accessibility/"):
             if required not in sitemap_text:
                 errors.append(f"sitemap.xml: missing {required}")
 
@@ -167,6 +166,9 @@ def validate(output_dir: Path) -> list[str]:
             target = local_target(output_dir, url)
             if target is not None and not target.exists():
                 errors.append(f"{relative_path}: broken local reference {url}")
+            if attribute == "href" and urlsplit(url).path.rstrip("/") == "/labor":
+                if relative_path.as_posix() != "labor/index.html":
+                    errors.append(f"{relative_path}: labor page must stay unlinked")
 
     labor = output_dir / "labor" / "index.html"
     if labor.exists():
@@ -175,6 +177,8 @@ def validate(output_dir: Path) -> list[str]:
             errors.append("labor/index.html: expected existing policy charges are missing")
         if "Ready-1 Labor and Travel Policy" not in labor_text:
             errors.append("labor/index.html: policy title missing")
+        if 'name="robots" content="noindex"' not in labor_text:
+            errors.append("labor/index.html: missing noindex robots meta")
 
     return errors
 

@@ -66,6 +66,7 @@ SITEMAP = {
         "404.html",
         "about/",
         "contact/",
+        "labor/",
         "qbo-eula/",
         "qbo-privacy/",
     ],

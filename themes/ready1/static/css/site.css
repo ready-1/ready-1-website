@@ -206,12 +206,14 @@ a:hover {
   min-height: 68vh;
   display: flex;
   align-items: flex-end;
+  overflow: hidden;
 }
 
 .scope-panel {
   position: absolute;
   inset: 0;
   margin: 0;
+  overflow: hidden;
 }
 
 .hero-stage::after {
@@ -225,8 +227,35 @@ a:hover {
 }
 
 .scope-panel canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.scope-panel .scope-wave {
+  animation: scope-wave-drift 9s ease-in-out infinite alternate;
+}
+
+.scope-panel .scope-vec {
+  animation: scope-vec-drift 7s ease-in-out infinite alternate;
+}
+
+@keyframes scope-wave-drift {
+  from { transform: translateX(-5px); }
+  to { transform: translateX(5px); }
+}
+
+@keyframes scope-vec-drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(1.5px, -1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scope-panel .scope-wave,
+  .scope-panel .scope-vec {
+    animation: none;
+  }
 }
 
 .hero-lockup {

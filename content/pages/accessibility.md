@@ -22,7 +22,7 @@ The site is built to meet WCAG 2.2 Level AA. That includes text contrast, keyboa
 
 ## Known limits
 
-The downloadable labor and travel policy is a PDF. The same policy text is on the [Labor and travel policy](/labor/) page.
+The downloadable labor and travel policy is a PDF.
 
 ## Feedback
 

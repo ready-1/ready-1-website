@@ -2,7 +2,6 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var canvas = document.getElementById("scope");
   var timecode = document.getElementById("timecode");
-  var start = performance.now();
   var picture = null;
 
   var PHOSPHOR = "168, 214, 156";
@@ -399,23 +398,28 @@
   }
 
   function tickTimecode() {
-    if (!timecode || reduce) return;
-    var t = performance.now() - start;
-    var frames = Math.floor(t / (1000 / 30));
-    var ff = frames % 30;
-    var totalSec = Math.floor(frames / 30);
-    var ss = totalSec % 60;
-    var mm = Math.floor(totalSec / 60) % 60;
-    var hh = Math.floor(totalSec / 3600);
-    timecode.textContent = pad(hh) + ":" + pad(mm) + ":" + pad(ss) + ":" + pad(ff);
+    if (!timecode) return;
+    var now = new Date();
+    var stamp = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+    if (!reduce) {
+      stamp += ":" + pad(Math.floor(now.getMilliseconds() / (1000 / 30)));
+    }
+    if (timecode.textContent !== stamp) timecode.textContent = stamp;
+  }
+
+  function scheduleTimecode() {
+    tickTimecode();
+    if (reduce) {
+      window.setTimeout(scheduleTimecode, 1000 - (Date.now() % 1000));
+      return;
+    }
+    window.requestAnimationFrame(scheduleTimecode);
   }
 
   window.requestAnimationFrame(function () {
     drawScope();
   });
-  if (!reduce) {
-    tickTimecode();
-    window.setInterval(tickTimecode, 1000 / 30);
-  }
+  scheduleTimecode();
+  document.addEventListener("visibilitychange", tickTimecode);
   window.addEventListener("resize", drawScope);
 })();

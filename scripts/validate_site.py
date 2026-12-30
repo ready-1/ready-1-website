@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 
 
 SITE_ORIGIN = "https://www.getready1.com"
-ALLOWED_PDFS = {"ready-1-labor-and-travel-policy-20240101.pdf"}
+ALLOWED_PDFS = set()
 REQUIRED_FILES = {
     ".nojekyll",
     "404.html",
@@ -23,7 +23,6 @@ REQUIRED_FILES = {
     "favicon.ico",
     "favicon.svg",
     "index.html",
-    "labor/index.html",
     "privacy/index.html",
     "qbo-eula/index.html",
     "qbo-privacy/index.html",
@@ -91,8 +90,10 @@ def validate(output_dir: Path) -> list[str]:
         for needle in FORBIDDEN_HOME_STRINGS:
             if needle in home_text:
                 errors.append(f"index.html: forbidden leftover {needle!r}")
-        if 'href="/labor/"' in home_text or 'href="/qbo-eula/"' in home_text or 'href="/qbo-privacy/"' in home_text:
-            errors.append("index.html: labor and QBO pages must stay unlinked")
+        if 'href="/qbo-eula/"' in home_text or 'href="/qbo-privacy/"' in home_text:
+            errors.append("index.html: QBO pages must stay unlinked")
+        if "labor" in home_text.lower():
+            errors.append("index.html: labor reference must be removed")
 
     sitemap = output_dir / "sitemap.xml"
     if sitemap.exists():
@@ -111,6 +112,11 @@ def validate(output_dir: Path) -> list[str]:
         for required in ("https://www.getready1.com/", "/privacy/", "/accessibility/"):
             if required not in sitemap_text:
                 errors.append(f"sitemap.xml: missing {required}")
+
+    for relative in ("privacy/index.html", "accessibility/index.html"):
+        page_path = output_dir / relative
+        if page_path.exists() and "labor" in page_path.read_text(encoding="utf-8").lower():
+            errors.append(f"{relative}: labor reference must be removed")
 
     html_files = sorted(output_dir.rglob("*.html"))
     if not html_files:
@@ -166,19 +172,11 @@ def validate(output_dir: Path) -> list[str]:
             target = local_target(output_dir, url)
             if target is not None and not target.exists():
                 errors.append(f"{relative_path}: broken local reference {url}")
-            if attribute == "href" and urlsplit(url).path.rstrip("/") == "/labor":
-                if relative_path.as_posix() != "labor/index.html":
-                    errors.append(f"{relative_path}: labor page must stay unlinked")
 
-    labor = output_dir / "labor" / "index.html"
-    if labor.exists():
-        labor_text = labor.read_text(encoding="utf-8")
-        if "250.00USD" not in labor_text or "25.00USD" not in labor_text:
-            errors.append("labor/index.html: expected existing policy charges are missing")
-        if "Ready-1 Labor and Travel Policy" not in labor_text:
-            errors.append("labor/index.html: policy title missing")
-        if 'name="robots" content="noindex"' not in labor_text:
-            errors.append("labor/index.html: missing noindex robots meta")
+    if (output_dir / "labor").exists():
+        errors.append("labor/: page must be removed")
+    if (output_dir / "pdfs" / "ready-1-labor-and-travel-policy-20240101.pdf").exists():
+        errors.append("pdfs/: labor policy PDF must be removed")
 
     return errors
 
